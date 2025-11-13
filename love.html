@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home for us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff6b8b;
+            --secondary-color: #b583e7;
+            --light-color: #fff5f7;
+            --dark-color: #333;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .couple-names {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .photo-info {
+            padding: 1rem;
+        }
+
+        .photo-date {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-desc {
+            font-size: 0.95rem;
+        }
+
+        .memory-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .memory-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .memory-item {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .memory-date {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .memory-content {
+            margin-bottom: 1rem;
+        }
+
+        .memory-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .special-dates {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .date-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .date-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .date-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .date-countdown {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+
+        .date-note {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .love-message {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .message-content {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .message-author {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .couple-names {
+                font-size: 1.2rem;
+            }
+            
+            .nav-item {
+                padding: 0.5rem 1rem;
+                margin: 0.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .special-dates {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>our online home</h1>
+            <div class="couple-names"> ❤️ </div>
+            <p>记录我们在一起的每一个美好瞬间</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-item active" data-target="home">首页</div>
+            <div class="nav-item" data-target="gallery">我们的相册</div>
+            <div class="nav-item" data-target="memories">美好回忆</div>
+            <div class="nav-item" data-target="special-dates">重要日子</div>
+            <div class="nav-item" data-target="love-notes">甜蜜留言</div>
+            <div class="nav-item" data-target="settings">个性化设置</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 首页 -->
+        <section id="home" class="section active">
+            <h2 class="section-title">欢迎来到我们的专属空间</h2>
+            
+            <div class="love-message">
+                <div class="message-content">"本来是自己想着做这个网站当两周年纪念礼物的，然后我学了好久的html，但我现有的能力还是不支持做成这样，现在这样我担心可能到不了那一天，我就让ai写了一个，我修改了一下，但我还不会js,css，代码不少都看不懂，有些数据实在不知道怎么改了，我其实这个网站也挺幼稚的。（我用cloudflare没部署上，只好用GitHub，所以速度很慢。）但不管怎样，只要你过得好就好"</div>
+                <div class="message-author">—— </div>
+            </div>
+            
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <h3>我们在一起已经</h3>
+                <div id="together-days" style="font-size: 2.5rem; color: var(--primary-color); font-weight: bold; margin: 1rem 0;">天</div>
+                <p>每一天都因你而变得更加美好</p>
+            </div>
+        </section>
+
+        <!-- 相册 -->
+        <section id="gallery" class="section">
+            <h2 class="section-title">我们的相册</h2>
+            
+            <div class="gallery" id="photo-gallery">
+                <!-- 照片将通过JavaScript动态添加 -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" id="add-photo-btn">添加照片</button>
+            </div>
+        </section>
+
+        <!-- 回忆 -->
+        <section id="memories" class="section">
+            <h2 class="section-title">美好回忆</h2>
+            
+            <div class="memory-form" id="memory-form" style="display: none;">
+                <h3>记录新回忆</h3>
+                <div class="form-group">
+                    <label for="memory-date">日期</label>
+                    <input type="date" id="memory-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="memory-title">标题</label>
+                    <input type="text" id="memory-title" placeholder="例如：第一次旅行" required>
+                </div>
+                <div class="form-group">
+                    <label for="memory-content">内容</label>
+                    <textarea id="memory-content" placeholder="记录下这个美好的瞬间..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="memory-tags">标签（用逗号分隔）</label>
+                    <input type="text" id="memory-tags" placeholder="例如：旅行,海边,浪漫">
+                </div>
+                <button class="btn btn-block" id="save-memory-btn">保存回忆</button>
+                <button class="btn btn-block" id="cancel-memory-btn" style="background: #6c757d; margin-top: 0.5rem;">取消</button>
+            </div>
+            
+            <div class="memory-list" id="memory-list">
+                <!-- 回忆将通过JavaScript动态添加 -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" id="add-memory-btn">添加回忆</button>
+            </div>
+        </section>
+
+        <!-- 重要日子 -->
+        <section id="special-dates" class="section">
+            <h2 class="section-title">重要日子</h2>
+            
+            <div class="special-dates">
+                <div class="date-card">
+                    <div class="date-icon">❤️</div>
+                    <div class="date-title">在一起的日子</div>
+                    <div class="date-date">2023-12-16</div>
+                    <div class="date-countdown" id="anniversary-countdown">0 天</div>
+                    <div class="date-note">我们的爱情从这里开始</div>
+                </div>
+                
+                <div class="date-card">
+                    <div class="date-icon">🎂</div>
+                    <div class="date-title">你的生日</div>
+                    <div class="date-date">2006-10-11</div>
+                    <div class="date-countdown" id="her-birthday-countdown">0 天</div>
+                    <div class="date-note">我最爱的人生日</div>
+                </div>
+                
+                
+                <div class="date-card">
+                    <div class="date-icon">💍</div>
+                    <div class="date-title">两周年纪念日</div>
+                    <div class="date-date">2025-12-16</div>
+                    <div class="date-countdown" id="valentine-countdown">0 天</div>
+                    <div class="date-note">表达爱意的特别日子</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 甜蜜留言 -->
+        <section id="love-notes" class="section">
+            <h2 class="section-title">甜蜜留言</h2>
+            
+            <div class="memory-form">
+                <h3>写下你的心里话</h3>
+                <div class="form-group">
+                    <label for="note-author">署名</label>
+                    <input type="text" id="note-author">
+>
+                </div>
+                <div class="form-group">
+                    <label for="note-content">留言内容</label>
+                    <textarea id="note-content" placeholder="写下你想对TA说的话..." required></textarea>
+                </div>
+                <button class="btn btn-block" id="save-note-btn">保存留言</button>
+            </div>
+            
+            <div class="memory-list" id="notes-list" style="margin-top: 2rem;">
+                <!-- 留言将通过JavaScript动态添加 -->
+            </div>
+        </section>
+
+        <!-- 个性化设置 -->
+        <section id="settings" class="section">
+            <h2 class="section-title">个性化设置</h2>
+            
+            <div class="memory-form">
+                <h3>自定义我们的网站</h3>
+                
+                <div class="form-group">
+                    <label for="couple-name-1">你的名字</label>
+                    <input type="text" id="couple-name-1" value="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="couple-name-2">TA的名字</label>
+                    <input type="text" id="couple-name-2" value="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="anniversary-date">纪念日</label>
+                    <input type="date" id="anniversary-date" value="2023-12-16">
+                </div>
+                
+                <div class="form-group">
+                    <label for="primary-color">主色调</label>
+                    <input type="color" id="primary-color" value="#ff6b8b">
+                </div>
+                
+                <div class="form-group">
+                    <label for="secondary-color">辅助色</label>
+                    <input type="color" id="secondary-color" value="#b583e7">
+                </div>
+                
+                <button class="btn btn-block" id="save-settings-btn">保存设置</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>用心记录我们的每一刻 <span class="heart">❤️</span></p>
+        <p>© 2023 我们的时光 - 永远爱你</p>
+    </footer>
+
+    <script>
+        // 导航功能
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // 隐藏所有section
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // 添加active类到当前导航项
+                this.classList.add('active');
+                
+                // 显示对应的section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // 计算在一起的天数
+        function calculateTogetherDays() {
+            const anniversary = new Date('2023-12-16');
+            const today = new Date();
+            const diffTime = Math.abs(today - anniversary);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('together-days').textContent = diffDays + ' 天';
+        }
+
+        // 计算倒计时
+        function calculateCountdowns() {
+            const today = new Date();
+            
+            // 周年纪念日
+            const anniversary = new Date('2023-12-16');
+            anniversary.setFullYear(today.getFullYear());
+            if (today > anniversary) {
+                anniversary.setFullYear(today.getFullYear() + 1);
+            }
+            const anniversaryDiff = Math.ceil((anniversary - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('anniversary-countdown').textContent = anniversaryDiff + ' 天';
+            
+            // 她的生日
+            const herBirthday = new Date('2006-10-11');
+            herBirthday.setFullYear(today.getFullYear());
+            if (today > herBirthday) {
+                herBirthday.setFullYear(today.getFullYear() + 1);
+            }
+            const herBirthdayDiff = Math.ceil((herBirthday - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('her-birthday-countdown').textContent = herBirthdayDiff + ' 天';
+            
+            // 他的生日
+            const hisBirthday = new Date('1997-03-10');
+            hisBirthday.setFullYear(today.getFullYear());
+            if (today > hisBirthday) {
+                hisBirthday.setFullYear(today.getFullYear() + 1);
+            }
+            const hisBirthdayDiff = Math.ceil((hisBirthday - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('his-birthday-countdown').textContent = hisBirthdayDiff + ' 天';
+            
+            // 情人节
+            const valentine = new Date('2024-02-14');
+            const valentineDiff = Math.ceil((valentine - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('valentine-countdown').textContent = valentineDiff + ' 天';
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateTogetherDays();
+            calculateCountdowns();
+            
+            // 每24小时更新一次倒计时
+            setInterval(calculateCountdowns, 24 * 60 * 60 * 1000);
+            
+            // 添加回忆功能
+            document.getElementById('add-memory-btn').addEventListener('click', function() {
+                document.getElementById('memory-form').style.display = 'block';
+                this.style.display = 'none';
+            });
+            
+            document.getElementById('cancel-memory-btn').addEventListener('click', function() {
+                document.getElementById('memory-form').style.display = 'none';
+                document.getElementById('add-memory-btn').style.display = 'inline-block';
+            });
+            
+            // 保存回忆
+            document.getElementById('save-memory-btn').addEventListener('click', function() {
+                const date = document.getElementById('memory-date').value;
+                const title = document.getElementById('memory-title').value;
+                const content = document.getElementById('memory-content').value;
+                const tags = document.getElementById('memory-tags').value;
+                
+                if (date && title && content) {
+                    // 这里应该将回忆保存到本地存储或数据库
+                    // 暂时只是示例
+                    alert('回忆已保存！');
+                    
+                    // 重置表单
+                    document.getElementById('memory-date').value = '';
+                    document.getElementById('memory-title').value = '';
+                    document.getElementById('memory-content').value = '';
+                    document.getElementById('memory-tags').value = '';
+                    
+                    document.getElementById('memory-form').style.display = 'none';
+                    document.getElementById('add-memory-btn').style.display = 'inline-block';
+                } else {
+                    alert('请填写所有必填字段！');
+                }
+            });
+            
+            // 保存留言
+            document.getElementById('save-note-btn').addEventListener('click', function() {
+                const author = document.getElementById('note-author').value;
+                const content = document.getElementById('note-content').value;
+                
+                if (content) {
+                    // 这里应该将留言保存到本地存储或数据库
+                    // 暂时只是示例
+                    alert('留言已保存！');
+                    document.getElementById('note-content').value = '';
+                } else {
+                    alert('请填写留言内容！');
+                }
+            });
+            
+            // 保存设置
+            document.getElementById('save-settings-btn').addEventListener('click', function() {
+                const name1 = document.getElementById('couple-name-1').value;
+                const name2 = document.getElementById('couple-name-2').value;
+                const anniversary = document.getElementById('anniversary-date').value;
+                const primaryColor = document.getElementById('primary-color').value;
+                const secondaryColor = document.getElementById('secondary-color').value;
+                
+                // 更新页面显示
+                document.querySelector('.couple-names').textContent = `${name1} ❤️ ${name2}`;
+                
+                // 更新CSS变量
+                document.documentElement.style.setProperty('--primary-color', primaryColor);
+                document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+                
+                // 这里应该将设置保存到本地存储或数据库
+                alert('设置已保存！');
+            });
+        });
+    </script>
+</body>
+</html>
